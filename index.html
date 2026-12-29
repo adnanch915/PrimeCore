@@ -585,12 +585,32 @@ input:focus,select:focus,textarea:focus{transform:translateY(-1px)}
 .top{transition:background .2s ease}
 .top.sc{background:var(--bg)!important;border-bottom:1px solid var(--line)!important}
 .c .v{white-space:nowrap;overflow:visible;text-overflow:clip;max-width:100%;font-size:clamp(19px,6.6vw,24px);letter-spacing:-.02em}
-/* ===== targeted fix: keep logout easy to reach in the mobile menu ===== */
+/* ===== mobile sidebar: keep Logout visible below navigation ===== */
 @media(max-width:900px){
- .sb{display:flex!important;min-height:100dvh!important;padding-bottom:max(18px,env(safe-area-inset-bottom))!important}
- .sb #nv{flex:1 0 auto}
- .sb .snd2{flex:none!important}
- .sb .lo{display:flex!important;flex:none!important;position:sticky;bottom:0;z-index:2;margin-top:12px!important;background:var(--card)!important;box-shadow:0 -8px 16px var(--card)}
+ .sb{
+   display:flex!important;flex-direction:column!important;
+   height:100vh!important;height:100dvh!important;min-height:0!important;
+   box-sizing:border-box!important;overflow:hidden!important;
+   padding:18px 14px max(14px,env(safe-area-inset-bottom))!important;
+   gap:10px!important
+ }
+ .sb #nv{
+   display:flex!important;flex:1 1 auto!important;min-height:0!important;
+   max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;
+   overscroll-behavior:contain;padding:2px 0 8px!important;
+   scrollbar-width:thin;order:0!important
+ }
+ .sb .lo{
+   display:flex!important;flex:0 0 auto!important;order:1!important;
+   position:relative!important;bottom:auto!important;z-index:2!important;
+   width:100%!important;min-height:48px!important;align-items:center!important;
+   margin:0!important;padding:12px 14px!important;
+   visibility:visible!important;opacity:1!important
+ }
+ .sb .snd2{
+   display:flex!important;flex:0 0 auto!important;order:2!important;
+   position:relative!important;width:100%!important;margin:0!important
+ }
 }
 </style>
 <style>
